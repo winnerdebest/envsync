@@ -1,6 +1,6 @@
 [project]
-name = "envsync"
-version = "0.1.0"
+name = "envsync-cli"
+version = "0.1.1"
 description = "A CLI tool to sync encrypted .env files with GitHub"
 authors = [
     {name = "Winner OrluVictor", email = "winnerbrown9@gmail.com"},
@@ -12,6 +12,7 @@ dependencies = [
     "requests",
     "python-dotenv",
     "keyring",
+    "pyperclip",
 ]
 requires-python = ">=3.9"
 readme = "README.md"
@@ -23,3 +24,6 @@ envsync = "envsync.cli:app"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["envsync"]

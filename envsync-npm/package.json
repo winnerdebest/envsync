@@ -1,0 +1,44 @@
+{
+  "name": "envsyncs-cli",
+  "version": "1.0.0",
+  "description": "Sync encrypted .env files with GitHub - works seamlessly across teams",
+  "main": "index.js",
+  "bin": {
+    "envsync": "./bin/envsync"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "keywords": [
+    "env",
+    "dotenv",
+    "encryption",
+    "github",
+    "secrets",
+    "environment-variables",
+    "team-sync",
+    "secure"
+  ],
+  "author": "Winner OrluVictor <winnerbrown9@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/winnerdebest/envsync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/winnerdebest/envsync/issues"
+  },
+  "homepage": "https://github.com/winnerdebest/envsync#readme",
+  "engines": {
+    "node": ">=14"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.0.3",
+    "which": "^4.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ]
+}

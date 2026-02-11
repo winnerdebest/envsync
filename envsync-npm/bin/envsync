@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+
+const spawn = require('cross-spawn');
+const which = require('which');
+
+function findPython() {
+  const pythonCommands = ['python3', 'python', 'py'];
+
+  for (const cmd of pythonCommands) {
+    try {
+      which.sync(cmd);
+      return cmd;
+    } catch (e) {
+      // Try next
+    }
+  }
+
+  console.error('❌ Python 3 not found');
+  console.error('Please install Python 3: https://www.python.org/downloads/');
+  process.exit(1);
+}
+
+const pythonCmd = findPython();
+
+// Pass all arguments to the Python CLI
+const result = spawn.sync(pythonCmd, ['-m', 'envsync', ...process.argv.slice(2)], {
+  stdio: 'inherit'
+});
+
+process.exit(result.status || 0);
+

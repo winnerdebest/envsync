@@ -11,12 +11,30 @@ A CLI tool to sync encrypted `.env` files with GitHub securely.
 
 ## Installation
 
-To install `envsync`, clone the repository and install it in editable mode:
+### Python (pip)
+
+The recommended way to install the CLI directly with Python is via the published package [`envsync-cli`](https://pypi.org/project/envsync-cli/):
 
 ```bash
-git clone https://github.com/yourusername/envsync.git
-cd envsync
-pip install -e .
+pip install envsync-cli
+
+# then use the CLI:
+envsync --help
+```
+
+### Node.js (npm / pnpm)
+
+If you prefer installing via the JavaScript ecosystem, there is an npm wrapper that sets up the Python CLI for you:
+
+```bash
+# npm
+npm install -g envsync
+
+# pnpm
+pnpm add -g envsync
+
+# then use the same CLI:
+envsync --help
 ```
 
 ## Usage
@@ -55,7 +73,15 @@ envsync status
 
 ## Development
 
-Run tests using `pytest`:
+For local development of `envsync` itself, clone the repo and install in editable mode:
+
+```bash
+git clone https://github.com/winnerdebest/envsync.git
+cd envsync
+pip install -e .
+```
+
+Then run tests using `pytest`:
 
 ```bash
 pytest

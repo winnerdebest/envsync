@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local env files (do NOT commit)
+.env
+.env.local
+*.secret
+
+# Note: .envsync should be committed (contains Gist ID, not the actual key)
